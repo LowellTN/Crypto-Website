@@ -16,60 +16,93 @@
   color: var(--text-light);
 }
 
+.nft-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.mint-card {
+  background-color: #f8f9fa;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+}
+
+.mint-card h3 {
+  margin-top: 0;
+  color: #1e293b;
+}
+
+.mint-actions {
+  margin-top: 1.25rem;
+}
+
+.mint-button.primary {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mint-button.primary:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+}
+
 .nft-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 1.5rem;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
 
 .nft-item {
   border-radius: 0.75rem;
   overflow: hidden;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
-  border: 1px solid #e5e7eb;
   background-color: white;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .nft-item:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 
 .nft-placeholder {
-  height: 220px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  aspect-ratio: 1;
+  background: linear-gradient(45deg, #3b82f6, #8b5cf6);
   display: flex;
-  justify-content: center;
   align-items: center;
-  position: relative;
+  justify-content: center;
 }
 
 .nft-number {
-  font-size: 4rem;
+  font-size: 2rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.8);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .nft-details {
   padding: 1rem;
-  background-color: white;
 }
 
 .nft-title {
   display: block;
   font-weight: 600;
-  font-size: 1.1rem;
+  color: #1e293b;
   margin-bottom: 0.25rem;
-  color: var(--text-dark);
 }
 
 .nft-id {
   display: block;
   font-size: 0.875rem;
-  color: #6b7280;
+  color: #64748b;
 }
 
 .loading-nfts {
@@ -101,6 +134,15 @@
   background-color: #f9fafb;
   border-radius: 0.5rem;
   border: 1px dashed #e5e7eb;
+}
+
+.no-nfts-message {
+  background-color: #f1f5f9;
+  border: 1px dashed #cbd5e1;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  text-align: center;
+  color: #64748b;
 }
 
 @keyframes spin {

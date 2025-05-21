@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+import "@openzeppelin/contracts/token/ERC721/extensions/ERC721Enumerable.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 
-contract DebuggingDuckNFT is ERC721, Ownable {
+contract DebuggingDuckNFT is ERC721Enumerable, Ownable {
     uint256 public tokenCounter;
 
     struct Sale {
@@ -18,7 +18,7 @@ contract DebuggingDuckNFT is ERC721, Ownable {
         tokenCounter= 0;
     }
 
-    function createNFT() public onlyOwner returns (uint256) {
+    function createNFT() public returns (uint256) {
         uint256 newItemId = tokenCounter;
         _safeMint(msg.sender, newItemId);
         tokenCounter += 1;

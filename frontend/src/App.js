@@ -142,20 +142,6 @@ function App() {
     }
   };
 
-  const refreshBalance = async () => {
-    if (!contract || !signer) {
-      return;
-    }
-
-    try {
-      const userAddress = await signer.getAddress();
-      const userBalance = await contract.balanceOf(userAddress);
-      setBalance(userBalance.toString());
-      console.log("Balance refreshed:", userBalance.toString());
-    } catch (error) {
-      console.error("Error refreshing balance:", error);
-    }
-  };
 
   console.log("Contract address at app start:", contractAddress);
 
@@ -209,7 +195,6 @@ function App() {
               activeTab={activeTab} 
               onTabChange={setActiveTab} 
             />
-            
             <div className="tab-content">
               {/* THEN CONDITIONALLY SHOW CONTENT INSIDE THE TABS */}
               {activeTab === "nfts" && (

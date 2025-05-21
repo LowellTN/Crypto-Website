@@ -15,10 +15,7 @@ export function NoTokensMessage({ selectedAddress, onMint, refreshBalance }) {
           <button className="mint-nft-button" onClick={onMint}>
             Mint Your First NFT
           </button>
-          
-          <button className="refresh-button" onClick={refreshBalance}>
-            Refresh Balance
-          </button>
+
         </div>
         
         <div className="faucet-info">

@@ -1,0 +1,129 @@
+.marketplace-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sell-nft-section, .buy-nft-section {
+  background-color: #f8f9fa;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+}
+
+.list-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.form-group select, .form-group input {
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  background-color: white;
+}
+
+.list-button, .buy-button {
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.list-button {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.list-button:hover {
+  background-color: #2563eb;
+}
+
+.list-button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.nft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.marketplace-nft-item {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.marketplace-nft-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.nft-image {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.nft-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nft-details {
+  padding: 1rem;
+}
+
+.nft-details h4 {
+  margin: 0 0 0.5rem 0;
+  color: #1e293b;
+}
+
+.nft-price {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #10b981;
+  margin: 0.25rem 0;
+}
+
+.nft-seller {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0.25rem 0 1rem 0;
+}
+
+.buy-button {
+  background-color: #10b981;
+  color: white;
+  width: 100%;
+}
+
+.buy-button:hover {
+  background-color: #059669;
+}
+
+.buy-button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}

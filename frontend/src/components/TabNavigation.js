@@ -2,6 +2,7 @@ import React from 'react';
 import './style/TabNavigation.css';
 
 export function TabNavigation({ tabs, activeTab, onTabChange }) {
+  console.log("Rendering TabNavigation", tabs, activeTab);
   return (
     <div className="tab-navigation">
       <div className="tab-list">

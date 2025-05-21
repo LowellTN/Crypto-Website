@@ -11,6 +11,7 @@ import contractAddress from "../contracts/contract-address.json";
 // All the logic of this dapp is contained in the Dapp component.
 // These other components are just presentational ones: they don't have any
 // logic. They just render HTML.
+import { TabNavigation } from "./TabNavigation";
 import { NoWalletDetected } from "./NoWalletDetected";
 import { ConnectWallet } from "./ConnectWallet";
 import { Loading } from "./Loading";
@@ -18,6 +19,7 @@ import { Transfer } from "./Transfer";
 import { TransactionErrorMessage } from "./TransactionErrorMessage";
 import { WaitingForTransactionMessage } from "./WaitingForTransactionMessage";
 import { NoTokensMessage } from "./NoTokensMessage";
+import { Marketplace } from "./Marketplace";
 
 // This is the default id used by the Hardhat Network
 const HARDHAT_NETWORK_ID = '31337';
@@ -39,19 +41,28 @@ export class Dapp extends React.Component {
   constructor(props) {
     super(props);
 
-    // We store multiple things in Dapp's state.
-    // You don't need to follow this pattern, but it's an useful example.
     this.initialState = {
-      // The info of the token (i.e. It's Name and symbol)
+      // Keep all your existing state
       tokenData: undefined,
-      // The user's address and balance
       selectedAddress: undefined,
       balance: undefined,
-      // The ID about transactions being sent, and any possible error with them
       txBeingSent: undefined,
       transactionError: undefined,
       networkError: undefined,
+      // Add new activeTab state
+      activeTab: "nfts",
+      ownedTokens: [],
+      salePrice: "",
+      selectedNFTForSale: null
     };
+
+    // Define your tabs
+    this.tabs = [
+      { id: "nfts", label: "My NFTs", icon: "🖼️" },
+      { id: "marketplace", label: "Marketplace", icon: "🛒" },
+      { id: "account", label: "My Account", icon: "👤" },
+      { id: "transfer", label: "Transfer NFT", icon: "🔄" }
+    ];
 
     this.state = this.initialState;
   }
@@ -86,7 +97,7 @@ export class Dapp extends React.Component {
       return <Loading />;
     }
 
-    // If everything is loaded, we render the application.
+    // Updated UI with tabs
     return (
       <div className="container p-4">
         <div className="row">
@@ -130,29 +141,105 @@ export class Dapp extends React.Component {
           </div>
         </div>
 
-        <div className="row">
+        {/* Add tab navigation here */}
+        <div className="row mt-4">
           <div className="col-12">
-            {/*
-              If the user has no tokens, we don't show the Transfer form
-            */}
-            {this.state.balance.eq(0) && (
-              <NoTokensMessage selectedAddress={this.state.selectedAddress} />
-            )}
+            <TabNavigation 
+              tabs={this.tabs} 
+              activeTab={this.state.activeTab} 
+              onTabChange={(tabId) => this._setActiveTab(tabId)} 
+            />
+            
+            <div className="tab-content mt-4">
+              {/* NFTs Tab */}
+              {this.state.activeTab === "nfts" && (
+                <div className="nft-section">
+                  {this.state.balance.eq(0) ? (
+                    // Show NoTokensMessage when no NFTs
+                    <NoTokensMessage 
+                      selectedAddress={this.state.selectedAddress} 
+                      onMint={() => this._mintNFT()} 
+                    />
+                  ) : (
+                    // Show collection with mint button when you have NFTs
+                    <>
+                      {/* NFT Minting Card - only shown when you have NFTs */}
+                      <div className="mint-card">
+                        <h3>Create More NFTs</h3>
+                        <p>Add another unique DebuggingDuck NFT to your collection.</p>
+                        <div className="mint-actions">
+                          <button 
+                            className="mint-nft-button" 
+                            onClick={() => this._mintNFT()}
+                          >
+                            Mint Another NFT
+                          </button>
+                        </div>
+                      </div>
 
-            {/*
-              This component displays a form that the user can use to send a 
-              transaction and transfer some tokens.
-              The component doesn't have logic, it just calls the transferTokens
-              callback.
-            */}
-            {this.state.balance.gt(0) && (
-              <Transfer
-                transferTokens={(to, amount) =>
-                  this._transferTokens(to, amount)
-                }
-                tokenSymbol={this.state.tokenData.symbol}
-              />
-            )}
+                      {/* NFT Display */}
+                      <div className="nft-display">
+                        <h3>Your NFT Collection</h3>
+                        <div className="nft-grid">
+                          {this.state.ownedTokens.map((tokenId) => (
+                            <div className="nft-item" key={tokenId}>
+                              <div className="nft-image">
+                                <img 
+                                  src={this._getImageForToken(tokenId)} 
+                                  alt={`DebuggingDuck #${tokenId}`}
+                                  onError={(e) => {
+                                    console.error(`Failed to load image for token ${tokenId}`);
+                                    e.target.onerror = null;
+                                    e.target.src = "https://via.placeholder.com/200x200?text=Duck+NFT";
+                                  }}
+                                  style={{width: '100%', height: '100%', objectFit: 'cover'}}
+                                />
+                              </div>
+                              <div className="nft-details">
+                                <span className="nft-title">DebuggingDuck #{tokenId}</span>
+                                <span className="nft-id">Token ID: {tokenId}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+              
+              {/* Marketplace Tab */}
+              {this.state.activeTab === "marketplace" && (
+                <Marketplace 
+                  contract={this._token} 
+                  account={this.state.selectedAddress}
+                />
+              )}
+              
+              {/* Account Tab */}
+              {this.state.activeTab === "account" && (
+                <div className="account-info">
+                  <h3>Account Information</h3>
+                  <p><strong>Address:</strong> {this.state.selectedAddress}</p>
+                  <p><strong>Balance:</strong> {this.state.balance.toString()} {this.state.tokenData.symbol}</p>
+                </div>
+              )}
+              
+              {/* Transfer Tab - Only show if balance > 0 */}
+              {this.state.activeTab === "transfer" && this.state.balance.gt(0) && (
+                <Transfer
+                  transferTokens={(to, amount) => this._transferTokens(to, amount)}
+                  tokenSymbol={this.state.tokenData.symbol}
+                />
+              )}
+              
+              {/* Message if trying to access transfer with no tokens */}
+              {this.state.activeTab === "transfer" && this.state.balance.eq(0) && (
+                <div className="alert alert-info">
+                  You need to have at least one token to make transfers.
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -217,8 +304,14 @@ export class Dapp extends React.Component {
     // We first initialize ethers by creating a provider using window.ethereum
     this._provider = new ethers.providers.Web3Provider(window.ethereum);
 
-    // Then, we initialize the contract using that provider and the token's
-    // artifact. You can do this same thing with your contracts.
+    // Log for debugging
+    console.log("Contract address:", contractAddress.Token);
+    console.log("Available functions in ABI:", TokenArtifact.abi
+      .filter(item => item.type === "function")
+      .map(item => item.name)
+    );
+
+    // Then, we initialize the contract
     this._token = new ethers.Contract(
       contractAddress.Token,
       TokenArtifact.abi,
@@ -256,7 +349,16 @@ export class Dapp extends React.Component {
 
   async _updateBalance() {
     const balance = await this._token.balanceOf(this.state.selectedAddress);
-    this.setState({ balance });
+    let ownedTokens = await this._fetchOwnedTokens();
+    
+    // FOR TESTING ONLY: If no tokens found, add a test token
+    if (ownedTokens.length === 0 && balance.gt(0)) {
+      console.log("Adding test NFT to display");
+      ownedTokens = ["0"]; // Add token ID 0 for testing
+    }
+    
+    console.log("Updated balance:", balance.toString(), "Tokens:", ownedTokens);
+    this.setState({ balance, ownedTokens });
   }
 
   // This method sends an ethereum transaction to transfer tokens.
@@ -289,6 +391,7 @@ export class Dapp extends React.Component {
 
       // We use .wait() to wait for the transaction to be mined. This method
       // returns the transaction's receipt.
+      // eslint-disable-next-line no-unused-vars
       const receipt = await tx.wait();
 
       // The receipt, contains a status flag, which is 0 to indicate an error.
@@ -357,6 +460,163 @@ export class Dapp extends React.Component {
   _checkNetwork() {
     if (window.ethereum.networkVersion !== HARDHAT_NETWORK_ID) {
       this._switchChain();
+    }
+  }
+
+  // Add this method to your Dapp class
+  _setActiveTab(tabId) {
+    this.setState({ activeTab: tabId });
+  }
+
+  async _mintNFT() {
+    try {
+      if (!this._token) {
+        alert("Contract not initialized. Please reconnect your wallet.");
+        return;
+      }
+      
+      console.log("Minting NFT...");
+      
+      // Check if the user is the owner
+      const owner = await this._token.owner();
+      const currentUser = await this._provider.getSigner().getAddress();
+      
+      console.log("Owner:", owner);
+      console.log("Current user:", currentUser);
+      
+      if (owner.toLowerCase() !== currentUser.toLowerCase()) {
+        alert("Only the contract owner can mint NFTs. Your address: " + currentUser + ", Owner: " + owner);
+        return;
+      }
+      
+      // Add gas limit to avoid running out of gas
+      const tx = await this._token.createNFT({
+        gasLimit: 1000000, // Try an even higher limit
+        gasPrice: ethers.utils.parseUnits("50", "gwei") // Set a specific gas price
+      });
+      
+      this.setState({ txBeingSent: tx.hash });
+      console.log("Transaction sent:", tx.hash);
+      
+      await tx.wait();
+      console.log("Transaction confirmed!");
+      
+      await this._updateBalance();
+      this.setState({ txBeingSent: undefined });
+      
+      alert("NFT minted successfully!");
+    } catch (error) {
+      console.error("Error minting NFT (full details):", error);
+      this.setState({ txBeingSent: undefined });
+      
+      if (error.code === ERROR_CODE_TX_REJECTED_BY_USER) {
+        return;
+      }
+      
+      // Provide more detailed error message
+      let errorMessage = error.message;
+      if (error.data && error.data.message) {
+        errorMessage = error.data.message;
+      } else if (error.error && error.error.message) {
+        errorMessage = error.error.message;
+      }
+      
+      alert("Error minting NFT: " + errorMessage);
+    }
+  }
+
+  // Add this method to the Dapp class
+  async _fetchOwnedTokens() {
+    if (!this._token || !this.state.selectedAddress) {
+      return [];
+    }
+    
+    try {
+      const balance = await this._token.balanceOf(this.state.selectedAddress);
+      
+      // Check if tokenOfOwnerByIndex exists
+      if (typeof this._token.tokenOfOwnerByIndex !== 'function') {
+        console.log("Contract doesn't support ERC721Enumerable, using fallback method");
+        
+        // Fallback: Check the last N tokens
+        // This is inefficient but works for testing
+        const tokenCounter = await this._token.tokenCounter().catch(() => 10);
+        const maxTokens = tokenCounter ? parseInt(tokenCounter.toString()) : 10;
+        const tokens = [];
+        
+        // Check token ownership for recent tokens
+        for (let i = 0; i < maxTokens; i++) {
+          try {
+            const owner = await this._token.ownerOf(i);
+            if (owner.toLowerCase() === this.state.selectedAddress.toLowerCase()) {
+              tokens.push(i.toString());
+            }
+          } catch (err) {
+            // Token might not exist, just continue
+          }
+        }
+        
+        console.log("Found tokens via fallback:", tokens);
+        return tokens;
+      }
+      
+      // Original enumeration code
+      const tokens = [];
+      for (let i = 0; i < balance; i++) {
+        try {
+          const tokenId = await this._token.tokenOfOwnerByIndex(this.state.selectedAddress, i);
+          tokens.push(tokenId.toString());
+        } catch (err) {
+          console.error("Error getting token by index:", err);
+        }
+      }
+      
+      return tokens;
+    } catch (err) {
+      console.error("Error fetching owned tokens:", err);
+      return [];
+    }
+  }
+
+  // Add this helper function to your Dapp class
+  _getImageForToken(tokenId) {
+    // Map tokenId to image in the Rubber Ducks folder
+    // This is a simple implementation - you can make it more sophisticated
+    const id = parseInt(tokenId) % 10; // Using modulo for demo purposes
+    return `/rubber-ducks/${id}.jpg`;
+  }
+
+  // Add this method to your Dapp class
+  async _listNFTForSale(tokenId, price) {
+    try {
+      // Convert ETH to Wei
+      const priceInWei = ethers.utils.parseEther(price);
+      
+      // Call the listForSale function
+      const tx = await this._token.listForSale(tokenId, priceInWei);
+      
+      // Wait for the transaction to be confirmed
+      this.setState({ txBeingSent: tx.hash });
+      await tx.wait();
+      
+      // Update the UI
+      this.setState({ 
+        txBeingSent: undefined,
+        selectedNFTForSale: null,
+        salePrice: "" 
+      });
+      
+      // Refresh data
+      await this._updateBalance();
+      
+      alert(`NFT #${tokenId} listed for ${price} ETH`);
+    } catch (error) {
+      console.error("Error listing NFT for sale:", error);
+      this.setState({ 
+        transactionError: error,
+        txBeingSent: undefined 
+      });
+      alert(`Error listing NFT: ${error.message}`);
     }
   }
 }
