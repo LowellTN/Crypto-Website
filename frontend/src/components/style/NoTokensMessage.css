@@ -1,0 +1,123 @@
+.no-tokens-container {
+  width: 100%;
+}
+
+.no-tokens-content {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.no-tokens-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.no-tokens-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.no-tokens-message {
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+.mint-nft-button {
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 1.5rem;
+}
+
+.mint-nft-button:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+}
+
+.mint-nft-button:active {
+  transform: translateY(0);
+}
+
+.faucet-info {
+  text-align: left;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1.5rem;
+}
+
+.faucet-info p {
+  margin-bottom: 1rem;
+  color: #64748b;
+}
+
+.code-block {
+  position: relative;
+  background-color: #f1f5f9;
+  border-radius: 0.375rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  margin-bottom: 1rem;
+}
+
+.copy-code-button {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.copy-code-button:hover {
+  background-color: rgba(255, 255, 255, 1);
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.refresh-button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.refresh-button:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+.note {
+  margin-top: 0.75rem;
+  font-style: italic;
+  color: #64748b;
+}

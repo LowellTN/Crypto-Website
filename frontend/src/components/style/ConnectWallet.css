@@ -1,0 +1,67 @@
+.connect-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.connect-card {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  max-width: 480px;
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.connect-logo {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.connect-title {
+  font-weight: 700;
+  font-size: 1.875rem;
+  color: #0f172a;
+  margin-bottom: 1rem;
+}
+
+.connect-description {
+  color: #64748b;
+  margin-bottom: 2rem;
+}
+
+.connect-action {
+  margin-bottom: 1.5rem;
+}
+
+.connect-button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.connect-button:hover {
+  background-color: #2563eb;
+}
+
+.network-error {
+  margin-top: 1rem;
+}
+
+.connect-footer {
+  margin-top: 2rem;
+  color: #64748b;
+  text-align: center;
+  font-size: 0.875rem;
+  max-width: 480px;
+}
